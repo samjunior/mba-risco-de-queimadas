@@ -6,6 +6,7 @@ import pandas as pd
 
 PASTA = Path(os.environ.get("MBA_DADOS_BRUTOS", "dados/brutos"))
 SAIDA = Path("dados/processados")
+ARQUIVO_PAINEL = SAIDA / "painel_municipio_dia_2025.csv.gz"
 
 
 def carregar():
@@ -83,7 +84,7 @@ def montar_calendario(mapa, fogo, municipios, mun_dia):
     return painel
 
 
-def rotular_e_exportar(painel, variaveis_clima):
+def rotular(painel, variaveis_clima):
     painel["risco_observado"] = pd.cut(painel.focos_observados.astype("float64"), bins=[-1, 0, 1, float("inf")],
                                       labels=["baixo", "médio", "alto"])
     painel["amostra"] = "treino"
@@ -94,10 +95,13 @@ def rotular_e_exportar(painel, variaveis_clima):
     desenv = painel[painel.elegivel & painel.amostra.ne("teste")]
     print(pd.crosstab(desenv.amostra, desenv.risco_observado))
     print("Municípios elegíveis no treino:", desenv.loc[desenv.amostra.eq("treino"), "id_municipio"].nunique())
-    SAIDA.mkdir(parents=True, exist_ok=True)
-    painel.to_csv(SAIDA / "painel_municipio_dia_2025.csv.gz", index=False, compression="gzip")
-    print("Base consolidada salva em dados/processados/painel_municipio_dia_2025.csv.gz")
     return painel
+
+
+def exportar(painel):
+    SAIDA.mkdir(parents=True, exist_ok=True)
+    painel.to_csv(ARQUIVO_PAINEL, index=False, compression="gzip")
+    print(f"Base consolidada salva em {ARQUIVO_PAINEL}")
 
 
 if __name__ == "__main__":
@@ -105,4 +109,4 @@ if __name__ == "__main__":
     municipios = verificar(est, mapa, fogo, clima)
     meteo, nomes_clima = agregar_clima(clima, est)
     painel = montar_calendario(mapa, fogo, municipios, meteo)
-    rotular_e_exportar(painel, nomes_clima)
+    exportar(rotular(painel, nomes_clima))
