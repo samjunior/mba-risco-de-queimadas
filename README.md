@@ -22,10 +22,11 @@ Quais municípios priorizar na triagem de alertas no início de cada dia? Este p
 | [Dicionário](DICIONARIO.md) | Significado, uso e disponibilidade das colunas. |
 | [Dependências](requirements.txt) | Versões usadas na análise. |
 
-## Como reproduzir
+## Revisão e reprodução
 
-Com Python 3.12, abra um terminal na raiz do repositório. Use um ambiente virtual e execute `python -m pip install -r requirements.txt`. Abra o notebook no Jupyter ou VS Code com esse ambiente, mantenha a raiz do projeto como diretório de trabalho e execute todas as células. A base consolidada incluída permite reproduzir a análise exploratória imediatamente.
+O notebook está executado e pode ser revisado no GitHub, com tabelas, gráficos e conclusões.
 
-Para reconstruir também a consolidação, coloque os CSVs fornecidos pela TripleTen em `dados/brutos/`. São eles `queimadas_2024_2025.csv`, `mapbiomas.csv`, `BDMEP-estacao.csv` e `BDMEP-2025.csv`. Para usar outra pasta, defina `MBA_DADOS_BRUTOS` com o caminho correspondente. Execute `python preparar_base_queimadas.py` ou rode o notebook com os quatro arquivos presentes. O painel é gravado em `dados/processados/`.
+- **Reexecutar a análise.** Na raiz do repositório, instale as dependências com `python -m pip install -r requirements.txt` e execute o notebook com Python 3.12. A base consolidada acompanha o projeto.
+- **Reconstruir a base.** Coloque os quatro CSVs da TripleTen em `dados/brutos/` ou indique a pasta pela variável `MBA_DADOS_BRUTOS`. Execute `python preparar_base_queimadas.py` na raiz do repositório. O painel será salvo em `dados/processados/`.
 
-**Origem dos dados.** Extratos da Base dos Dados distribuídos pela TripleTen para o projeto final: focos de queimadas, estatísticas municipais do MapBiomas, cadastro de estações e medições do BDMEP. A reconstrução exata usa os recortes do curso.
+**Origem dos dados.** A TripleTen distribuiu quatro extratos da Base dos Dados para o projeto final. Eles contêm focos de queimadas (`queimadas_2024_2025.csv`), dados municipais do MapBiomas (`mapbiomas.csv`), cadastro de estações (`BDMEP-estacao.csv`) e medições meteorológicas (`BDMEP-2025.csv`).
