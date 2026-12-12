@@ -18,4 +18,4 @@ Uma linha por município brasileiro com estação no recorte e dia UTC de 2025. 
 | amostra | treino (jan–ago), validacao (set–out) ou teste (nov–dez). |
 | elegivel | Alvo preenchido e pelo menos uma variável climática da véspera disponível. Marcador de seleção da amostra. |
 
-Os brutos da TripleTen derivam de quatro extratos da Base dos Dados. Os arquivos de origem e as instruções de reprodução estão no README. Para previsão, use uma lista explícita de entradas, restrita ao clima da véspera, cobertura histórica do solo e variáveis de calendário disponíveis na emissão.
+Os brutos derivam de quatro extratos da Base dos Dados. Os arquivos de origem e as instruções de reprodução estão no README. Para previsão, usar uma lista explícita de entradas, restrita ao clima da véspera, cobertura histórica do solo e variáveis de calendário disponíveis na emissão.

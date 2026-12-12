@@ -1,4 +1,4 @@
-"""Consolidação reproduzível dos quatro CSVs originais fornecidos pela TripleTen."""
+"""Consolidação reproduzível dos quatro CSVs originais fornecidos para o projeto."""
 import os
 from pathlib import Path
 
